@@ -448,6 +448,8 @@ shared/vscodium/settings.json
 
 The file is linked to `~/Library/Application Support/VSCodium/User/settings.json`, so changes made in the Settings UI land in the repository. Keep it strict JSON (no comments or trailing commas): `make lint` validates it with `jq`.
 
+Colors match the Zen browser (shared with Ghostty): chrome `#0f0f0f` (Zen space color), editor `#0f0f0f` like the chrome, Ghostty `#1b1b1b` (Zen content background), panels `#1c1c1c`, inputs `#171c21`, text `#e2e2e2`, accent `#0a84ff` (Zen follows the macOS accent color, blue by default). They are applied as `workbench.colorCustomizations` on top of the built-in Dark Modern theme, so syntax highlighting is unchanged.
+
 Martian Mono is used for the editor, terminal, debug console, SCM input, Markdown preview, and chat. The workbench UI (sidebar, status bar, menus) has no font setting and keeps the system font.
 
 ### Git

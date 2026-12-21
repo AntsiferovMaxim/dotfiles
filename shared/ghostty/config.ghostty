@@ -2,6 +2,32 @@
 font-family = "Martian Mono"
 font-size = 13
 
+# Colors to match Zen: space #0f0f0f / content #1b1b1b, text #e2e2e2,
+# accent = macOS AccentColor; ANSI colors are the macOS dark system colors.
+background = #1b1b1b
+foreground = #e2e2e2
+cursor-color = #0a84ff
+selection-background = #0f2740
+selection-foreground = #e2e2e2
+split-divider-color = #262626
+window-theme = dark
+palette = 0=#1c1c1c
+palette = 1=#ff453a
+palette = 2=#32d74b
+palette = 3=#ffd60a
+palette = 4=#0a84ff
+palette = 5=#bf5af2
+palette = 6=#64d2ff
+palette = 7=#e2e2e2
+palette = 8=#5a5a5a
+palette = 9=#ff6961
+palette = 10=#5be370
+palette = 11=#ffe14d
+palette = 12=#409cff
+palette = 13=#da8fff
+palette = 14=#8de0ff
+palette = 15=#ffffff
+
 window-padding-x = 8
 window-padding-y = 8
 

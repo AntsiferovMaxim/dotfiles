@@ -43,5 +43,68 @@
     "workbench.editor.enablePreview": false,
     "workbench.list.smoothScrolling": true,
     "claudeCode.focusView": true,
-    "redhat.telemetry.enabled": true
+    "redhat.telemetry.enabled": true,
+
+    "workbench.colorTheme": "Dark Modern",
+    "workbench.colorCustomizations": {
+        "[Dark Modern]": {
+            "focusBorder": "#0a84ff",
+            "foreground": "#e2e2e2",
+            "descriptionForeground": "#8a8a8a",
+            "widget.border": "#262626",
+            "selection.background": "#0a84ff59",
+
+            "titleBar.activeBackground": "#0f0f0f",
+            "titleBar.inactiveBackground": "#0f0f0f",
+            "titleBar.border": "#0f0f0f",
+            "activityBar.background": "#0f0f0f",
+            "activityBar.border": "#0f0f0f",
+            "activityBar.activeBorder": "#0a84ff",
+            "activityBarTop.activeBorder": "#0a84ff",
+            "activityBarBadge.background": "#0a84ff",
+            "sideBar.background": "#0f0f0f",
+            "sideBar.border": "#0f0f0f",
+            "sideBarSectionHeader.background": "#0f0f0f",
+            "sideBarSectionHeader.border": "#0f0f0f",
+            "statusBar.background": "#0f0f0f",
+            "statusBar.border": "#0f0f0f",
+            "statusBar.noFolderBackground": "#0f0f0f",
+            "statusBar.debuggingBackground": "#0a84ff",
+            "statusBarItem.remoteBackground": "#0a84ff",
+
+            "editor.background": "#0f0f0f",
+            "editorGutter.background": "#0f0f0f",
+            "editorGroup.border": "#0f0f0f",
+            "editorGroupHeader.tabsBackground": "#0f0f0f",
+            "editor.selectionBackground": "#0a84ff59",
+            "editor.lineHighlightBackground": "#ffffff08",
+            "editor.lineHighlightBorder": "#00000000",
+            "editorLineNumber.foreground": "#4f4f4f",
+            "editorLineNumber.activeForeground": "#e2e2e2",
+            "editorCursor.foreground": "#0a84ff",
+
+            "panel.background": "#0f0f0f",
+            "panel.border": "#0f0f0f",
+            "panelTitle.activeBorder": "#0a84ff",
+            "terminal.background": "#0f0f0f",
+
+            "editorWidget.background": "#1c1c1c",
+            "quickInput.background": "#1c1c1c",
+            "menu.background": "#1c1c1c",
+            "notifications.background": "#1c1c1c",
+            "input.background": "#171c21",
+            "input.border": "#262626",
+            "dropdown.background": "#171c21",
+
+            "list.activeSelectionBackground": "#0f2740",
+            "list.inactiveSelectionBackground": "#ffffff0d",
+            "list.hoverBackground": "#ffffff0d",
+            "list.focusOutline": "#0a84ff",
+            "button.background": "#0a84ff",
+            "button.hoverBackground": "#3a9bff",
+            "badge.background": "#0a84ff",
+            "progressBar.background": "#0a84ff",
+            "textLink.foreground": "#4da3ff"
+        }
+    }
 }
