@@ -512,6 +512,7 @@ devpod delete project            # remove them
 - VSCodium — primary source-code editor.
 - OpenCode — AI coding agent.
 - Zen Browser — general-purpose browser.
+- Google Chrome — second browser, for sites and testing that need Chromium.
 
 AI tools should receive only the filesystem access and permissions needed for the current project.
 

@@ -68,3 +68,4 @@ cask "opencode-desktop"
 
 # Browser
 cask "zen"
+cask "google-chrome"
