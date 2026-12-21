@@ -32,24 +32,23 @@ warn() {
 }
 
 # System Integrity Protection
-if /usr/bin/csrutil status |
-  /usr/bin/grep -q 'System Integrity Protection status: enabled'; then
+if /usr/bin/grep -q 'System Integrity Protection status: enabled' \
+  <<< "$(/usr/bin/csrutil status)"; then
   pass "System Integrity Protection enabled"
 else
   fail "System Integrity Protection not fully enabled"
 fi
 
 # Gatekeeper
-if /usr/sbin/spctl --status 2>&1 |
-  /usr/bin/grep -q 'assessments enabled'; then
+if /usr/bin/grep -q 'assessments enabled' \
+  <<< "$(/usr/sbin/spctl --status 2>&1)"; then
   pass "Gatekeeper enabled"
 else
   fail "Gatekeeper disabled or unavailable"
 fi
 
 # FileVault
-if /usr/bin/fdesetup status |
-  /usr/bin/grep -q 'FileVault is On'; then
+if /usr/bin/grep -q 'FileVault is On' <<< "$(/usr/bin/fdesetup status)"; then
   pass "FileVault enabled"
 else
   fail "FileVault not confirmed enabled"
@@ -71,9 +70,8 @@ else
 fi
 
 # Current user privileges
-if /usr/sbin/dseditgroup -o checkmember \
-  -m "$(id -un)" admin 2>&1 |
-  /usr/bin/grep -q 'yes'; then
+if /usr/bin/grep -q 'yes' \
+  <<< "$(/usr/sbin/dseditgroup -o checkmember -m "$(id -un)" admin 2>&1)"; then
   warn "Current user belongs to admin group"
 else
   pass "Current user is not an administrator"

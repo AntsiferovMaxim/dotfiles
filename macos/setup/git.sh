@@ -53,8 +53,8 @@ git config --file "$CONFIG" --includes --list > /dev/null ||
   fail "Invalid Git configuration"
 
 # Register the shared configuration once.
-if git config --global --get-all include.path 2> /dev/null |
-  grep -Fxq "$CONFIG"; then
+if grep -Fxq "$CONFIG" \
+  <<< "$(git config --global --get-all include.path 2> /dev/null)"; then
   echo "Git configuration already included."
 else
   git config --global --add include.path "$CONFIG"
