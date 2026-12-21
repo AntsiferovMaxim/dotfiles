@@ -5,7 +5,7 @@
     "window.commandCenter": false,
 
     "claudeCode.useTerminal": true,
-    "claudeCode.preferredLocation": "sidebar",
+    "claudeCode.preferredLocation": "panel",
 
     "git.autofetch": true,
     "git.ignoreRebaseWarning": true,
@@ -38,7 +38,7 @@
     "workbench.secondarySideBar.defaultVisibility": "hidden",
     "workbench.editor.editorActionsLocation": "hidden",
     "workbench.layoutControl.enabled": false,
-    "workbench.activityBar.location": "hidden",
+    "workbench.activityBar.location": "top",
     "workbench.editor.showTabs": "none",
     "workbench.editor.enablePreview": false,
     "workbench.list.smoothScrolling": true,
