@@ -8,6 +8,18 @@ if [[ -d "$HOME/.local/bin" ]]; then
     path=("$HOME/.local/bin" $path)
 fi
 
+# Android SDK (macos/setup/android.sh). Login shell, so Gradle and tools
+# started from the terminal see it.
+if [[ -d "$HOME/Library/Android/sdk" ]]; then
+    export ANDROID_HOME="$HOME/Library/Android/sdk"
+    path=(
+        "$ANDROID_HOME/platform-tools"
+        "$ANDROID_HOME/emulator"
+        "$ANDROID_HOME/cmdline-tools/latest/bin"
+        $path
+    )
+fi
+
 # Load SSH keys whose passphrases are stored in the macOS Keychain,
 # so Git commit signing works before the first SSH connection.
 if [[ "$OSTYPE" == darwin* ]]; then

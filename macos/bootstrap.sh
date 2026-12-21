@@ -5,18 +5,22 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 usage() {
   cat << EOF
-Usage: $0 [--macos-defaults]
+Usage: $0 [--macos-defaults] [--android]
 
   --macos-defaults  Also apply macOS preferences (Dock, Finder,
                     trackpad, keyboard, screenshots).
+  --android         Also install the Android toolchain (JDK, SDK,
+                    emulator; several GB).
 EOF
 }
 
 MACOS_DEFAULTS=false
+ANDROID=false
 
 for arg in "$@"; do
   case "$arg" in
     --macos-defaults) MACOS_DEFAULTS=true ;;
+    --android) ANDROID=true ;;
     -h | --help)
       usage
       exit 0
@@ -51,6 +55,10 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 "$ROOT/setup/starship.sh"
 "$ROOT/setup/ssh.sh"
 "$ROOT/setup/git.sh"
+
+if [[ "$ANDROID" == true ]]; then
+  "$ROOT/setup/android.sh"
+fi
 
 # Configure macOS preferences only when asked.
 if [[ "$MACOS_DEFAULTS" == true ]]; then

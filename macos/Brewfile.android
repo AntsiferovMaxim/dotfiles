@@ -1,0 +1,6 @@
+# Android toolchain (installed by macos/setup/android.sh, not by the main
+# Brewfile: it is optional and large).
+cask_args appdir: "~/Applications"
+
+# sdkmanager/avdmanager, used once to bootstrap the SDK in ~/Library/Android/sdk
+cask "android-commandlinetools"

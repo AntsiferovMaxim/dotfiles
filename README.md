@@ -84,8 +84,10 @@ dotfiles/
 ├── macos/
 │   ├── bootstrap.sh
 │   ├── Brewfile
+│   ├── Brewfile.android          # optional, used by setup/android.sh
 │   ├── setup/
 │   │   ├── xcode.sh
+│   │   ├── android.sh            # optional (--android)
 │   │   ├── homebrew.sh
 │   │   ├── packages.sh
 │   │   ├── containers.sh
@@ -235,6 +237,12 @@ macOS preferences (Dock, Finder, trackpad, keyboard, screenshots) are applied on
 ./macos/bootstrap.sh --macos-defaults
 ```
 
+The Android toolchain (several GB) is installed only on request too:
+
+```bash
+./macos/bootstrap.sh --android     # or run macos/setup/android.sh on its own
+```
+
 The bootstrap does not change security settings and does not run audits; see steps 4 and 9.
 
 Some steps require interactive approval. A bootstrap may stop after a prerequisite is installed and need to be run again.
@@ -312,6 +320,7 @@ Do not automatically replace the baseline when changes are detected.
 | `macos/setup/starship.sh` | Links Starship prompt configuration |
 | `macos/setup/ssh.sh` | Includes shared SSH defaults and creates an Ed25519 key if none exists |
 | `macos/setup/git.sh` | Configures shared Git settings, commit signing, and global hooks |
+| `macos/setup/android.sh` | Optional: JDK, Android SDK, emulator and a virtual device for Kotlin/Compose |
 
 ### Operating system preferences
 
@@ -451,6 +460,36 @@ The file is linked to `~/Library/Application Support/VSCodium/User/settings.json
 Colors match the Zen browser (shared with Ghostty): chrome `#0f0f0f` (Zen space color), editor `#0f0f0f` like the chrome, Ghostty `#1b1b1b` (Zen content background), panels `#1c1c1c`, inputs `#171c21`, text `#e2e2e2`, accent `#0a84ff` (Zen follows the macOS accent color, blue by default). They are applied as `workbench.colorCustomizations` on top of the built-in Dark Modern theme, so syntax highlighting is unchanged.
 
 Martian Mono is used for the editor, terminal, debug console, SCM input, Markdown preview, and chat. The workbench UI (sidebar, status bar, menus) has no font setting and keeps the system font.
+
+### Android
+
+Native Kotlin / Jetpack Compose from the command line, without Android
+Studio. `macos/setup/android.sh` installs:
+
+- **JDK 21** (Temurin) through mise, set as the global Java — no admin rights;
+  a project can pin another version in its own `mise.toml`.
+- **Android SDK** in `~/Library/Android/sdk` (the standard location, so Gradle
+  and any IDE find it): `cmdline-tools`, `platform-tools` (adb), `emulator`,
+  the platform and build-tools set at the top of the script, and an arm64
+  Google APIs system image. Homebrew's `android-commandlinetools`
+  (`Brewfile.android`) only bootstraps the SDK, which then updates its own
+  `cmdline-tools`.
+- **NDK and CMake** for native C/C++ code (`ndk/30.0.16248370`,
+  `cmake/4.4.5`, side by side in the SDK). A project that pins other versions
+  (`ndkVersion`, `externalNativeBuild.cmake.version`) gets them from Gradle.
+- **A virtual device** (`pixel_9_api_37`).
+
+The SDK licenses are shown for you to accept; the script never accepts them
+on your behalf, so it has to run in a terminal. `zprofile` exports
+`ANDROID_HOME` and puts `adb`, `emulator`, `sdkmanager` and `avdmanager` on
+`PATH`. Gradle downloads any other platform or build-tools version a project
+needs by itself.
+
+```bash
+emulator -avd pixel_9_api_37 &    # start the emulator
+./gradlew installDebug            # build and install the app (in a project)
+adb logcat                        # device logs
+```
 
 ### Git
 
