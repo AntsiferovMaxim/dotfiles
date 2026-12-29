@@ -106,5 +106,6 @@
             "progressBar.background": "#0a84ff",
             "textLink.foreground": "#4da3ff"
         }
-    }
+    },
+    "workbench.statusBar.visible": false
 }
