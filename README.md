@@ -316,7 +316,7 @@ Do not automatically replace the baseline when changes are detected.
 | `macos/setup/devpod.sh` | Sets DevPod to the local Docker provider and VSCodium, disables telemetry |
 | `macos/setup/shell.sh` | Links the shared Zsh configuration |
 | `macos/setup/ghostty.sh` | Links Ghostty configuration |
-| `macos/setup/vscodium.sh` | Links VSCodium user settings |
+| `macos/setup/vscodium.sh` | Links VSCodium user settings and keybindings |
 | `macos/setup/starship.sh` | Links Starship prompt configuration |
 | `macos/setup/ssh.sh` | Includes shared SSH defaults and creates an Ed25519 key if none exists |
 | `macos/setup/git.sh` | Configures shared Git settings, commit signing, and global hooks |
@@ -453,9 +453,10 @@ Configuration:
 
 ```text
 shared/vscodium/settings.json
+shared/vscodium/keybindings.json
 ```
 
-The file is linked to `~/Library/Application Support/VSCodium/User/settings.json`, so changes made in the Settings UI land in the repository. Keep it strict JSON (no comments or trailing commas): `make lint` validates it with `jq`.
+`settings.json` and `keybindings.json` are linked into `~/Library/Application Support/VSCodium/User/`, so changes made in the Settings and Keyboard Shortcuts UI land in the repository. Keep them strict JSON (no comments or trailing commas): `make lint` validates them with `jq`.
 
 Colors match the Zen browser (shared with Ghostty): chrome `#0f0f0f` (Zen space color), editor `#0f0f0f` like the chrome, Ghostty `#1b1b1b` (Zen content background), panels `#1c1c1c`, inputs `#171c21`, text `#e2e2e2`, accent `#0a84ff` (Zen follows the macOS accent color, blue by default). They are applied as `workbench.colorCustomizations` on top of the built-in Dark Modern theme, so syntax highlighting is unchanged.
 

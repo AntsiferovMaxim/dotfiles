@@ -4,9 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 APP="$HOME/Applications/VSCodium.app"
-SOURCE="$ROOT/shared/vscodium/settings.json"
+SOURCE_DIR="$ROOT/shared/vscodium"
 CONFIG_DIR="$HOME/Library/Application Support/VSCodium/User"
-TARGET="$CONFIG_DIR/settings.json"
+FILES=(settings.json keybindings.json)
 
 [[ "$(uname -s)" == "Darwin" ]] || {
   echo "macOS required" >&2
@@ -23,25 +23,30 @@ TARGET="$CONFIG_DIR/settings.json"
   exit 1
 }
 
-[[ -f "$SOURCE" ]] || {
-  echo "Missing config: $SOURCE" >&2
-  exit 1
-}
-
 mkdir -p "$CONFIG_DIR"
 
-if [[ -L "$TARGET" ]] &&
-  [[ "$(readlink "$TARGET")" == "$SOURCE" ]]; then
-  echo "VSCodium settings already linked."
+for file in "${FILES[@]}"; do
+  source="$SOURCE_DIR/$file"
+  target="$CONFIG_DIR/$file"
 
-elif [[ -e "$TARGET" || -L "$TARGET" ]]; then
-  echo "Existing settings found: $TARGET" >&2
-  echo "Review it before replacing." >&2
-  exit 1
+  [[ -f "$source" ]] || {
+    echo "Missing config: $source" >&2
+    exit 1
+  }
 
-else
-  ln -s "$SOURCE" "$TARGET"
-  echo "Linked VSCodium settings."
-fi
+  if [[ -L "$target" ]] &&
+    [[ "$(readlink "$target")" == "$source" ]]; then
+    echo "VSCodium $file already linked."
+
+  elif [[ -e "$target" || -L "$target" ]]; then
+    echo "Existing file found: $target" >&2
+    echo "Review it before replacing." >&2
+    exit 1
+
+  else
+    ln -s "$source" "$target"
+    echo "Linked VSCodium $file."
+  fi
+done
 
 echo "VSCodium setup completed."

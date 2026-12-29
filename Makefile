@@ -18,7 +18,7 @@ lint: ## Lint and syntax-check scripts and configs
 	for f in $(ZSH_FILES); do zsh -n "$$f"; done
 	git config --file shared/git/gitconfig --includes --list > /dev/null
 	ssh -T -G -F shared/ssh/config example.com > /dev/null
-	jq empty shared/vscodium/settings.json
+	jq empty shared/vscodium/settings.json shared/vscodium/keybindings.json
 	swiftc -typecheck macos/config/keyboardctl.swift
 	@echo "lint: OK"
 

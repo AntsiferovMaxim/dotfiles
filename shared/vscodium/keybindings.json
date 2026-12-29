@@ -1,0 +1,10 @@
+[
+    {
+        "key": "alt+cmd+/",
+        "command": "workbench.action.toggleStatusbarVisibility"
+    },
+    {
+        "key": "alt+cmd+.",
+        "command": "workbench.action.nextAuxiliaryBarView"
+    }
+]
